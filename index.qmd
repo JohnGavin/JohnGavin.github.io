@@ -46,14 +46,6 @@ title-block-style: none
 
 [GitHub](https://github.com/JohnGavin/urban_planning) | [Live demo](https://johngavin.github.io/urban_planning/)
 
-### [llmtelemetry](https://johngavin.github.io/llmtelemetry/) — LLM Usage Telemetry & Cost Tracking
-
-- **Cost tracking and reporting** for daily Claude Code use, with auto-refresh every 12 hours via launchd and unified DuckDB storage
-- **Calibration and Sessions dashboards** rendered as a static Quarto site, fed from local prediction logs and `unified.duckdb`
-- **Cross-project view** — discovers prediction JSONLs across all repos and aggregates Brier-score calibration over time
-
-[GitHub](https://github.com/JohnGavin/llmtelemetry) | [Dashboard](https://johngavin.github.io/llmtelemetry/)
-
 ### [millsratio](https://johngavin.github.io/millsratio/) — Mills Ratio Analysis and Tail Thickness
 
 - **Computes and visualises Mills ratios** across probability distributions to reveal fundamental differences in tail behaviour
