@@ -4,7 +4,10 @@ project:
   render:
     - "*.qmd"
     - "til/**/*.qmd"
+  pre-render:
+    - Rscript scripts/build_cards.R
   post-render:
+    - Rscript scripts/normalize_feeds.R
     - /Users/johngavin/docs_gh/llm/.claude/scripts/quarto_post_render_contrast.sh
 
 website:

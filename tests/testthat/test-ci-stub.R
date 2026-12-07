@@ -21,7 +21,7 @@ test_that("the stub creates an executable no-op at the path given", {
 
 test_that("the stub default path is the one _quarto.yml post-render names", {
   default <- system2(stub, "--print-default", stdout = TRUE)
-  expect_equal(default, quarto_postrender())
+  expect_true(default %in% quarto_postrender())
 })
 
 test_that("every workflow creates the stub before rendering", {

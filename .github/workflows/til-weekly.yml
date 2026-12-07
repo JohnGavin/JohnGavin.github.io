@@ -69,6 +69,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: Rscript scripts/til_draft.R --days 7
 
+      # Card dates are fetched here and committed; the render only reads the csv.
+      - name: Refresh card dates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: Rscript scripts/card_dates.R
+
       - name: Render the site
         run: quarto render
 
@@ -78,7 +84,7 @@ jobs:
       - name: Commit and push if anything changed
         id: commit
         run: |
-          git add -A til docs
+          git add -A til docs data _cards.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
