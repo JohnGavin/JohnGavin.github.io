@@ -118,3 +118,22 @@ test_that("an extra scanner that fails makes the gate red; one that is undecided
   writeLines(c("#!/bin/sh", "exit 0"), fake)
   expect_equal(til_gate_run(site, status_fn = ok200, extra_scanner = fake)$exit_code, 0L)
 })
+
+test_that("a card without a published TIL only warns (R5), a draft does not count", {
+  site <- make_site(setNames(list(post()), PNAME),
+                    projects = c("a/proj | r", "a/drafty | r", "a/lonely | r"))
+  dir.create(file.path(site, "til", "drafty"))
+  writeLines(post(draft = "true", categories = "drafty"),
+             file.path(site, "til", "drafty", PNAME))
+  dir.create(file.path(site, "cards"))
+  writeLines(c("### [proj](https://johngavin.github.io/proj/) - x",
+               "### [lonely](https://johngavin.github.io/lonely/) - y",
+               "### [drafty](https://johngavin.github.io/drafty/) - z"),
+             file.path(site, "cards", "cards.md"))
+  g <- run_gate(site)
+  expect_equal(g$exit_code, 0L)
+  expect_true(any(grepl("lonely", g$warnings)))
+  expect_true(any(grepl("drafty", g$warnings)))
+  expect_false(any(grepl("proj", g$warnings)))
+  expect_true(any(grepl("WARN", til_gate_format(g))))
+})

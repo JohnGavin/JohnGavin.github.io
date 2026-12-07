@@ -114,6 +114,26 @@ til_gate_posts <- function(root, posts, projects, status_fn) {
   out
 }
 
+# R5 (warn only): a project card needs at least one published (non-draft) TIL.
+til_gate_cards <- function(root) {
+  src <- file.path(root, "cards", "cards.md")
+  if (!file.exists(src)) return(character())
+  lines <- readLines(src, warn = FALSE)
+  cards <- sub("^### \\[([^]]+)\\].*$", "\\1", grep("^### \\[", lines, value = TRUE))
+  posts <- list.files(file.path(root, "til"), pattern = "^20.*\\.qmd$",
+                      recursive = TRUE, full.names = TRUE)
+  published <- character()
+  for (f in posts) {
+    fm <- til_front_matter(readLines(f, warn = FALSE))
+    if (!is.null(fm) && !isTRUE(fm$draft)) {
+      published <- c(published, tolower(unlist(fm$categories)))
+    }
+  }
+  missing <- cards[!(tolower(cards) %in% published)]
+  if (length(missing) == 0L) return(character())
+  sprintf("card '%s' has no published TIL yet", missing)
+}
+
 til_gate_run <- function(root, status_fn = til_url_status, extra_scanner = NULL) {
   root <- normalizePath(root)
   findings <- til_gate_empty()
@@ -157,7 +177,7 @@ til_gate_run <- function(root, status_fn = til_url_status, extra_scanner = NULL)
   exit_code <- if (any(findings$level == "red")) 1L
                else if (any(findings$level == "undecided")) 3L
                else 0L
-  list(findings = findings, warnings = character(), exit_code = exit_code,
+  list(findings = findings, warnings = til_gate_cards(root), exit_code = exit_code,
        n_posts = length(posts), n_files = length(targets))
 }
 
