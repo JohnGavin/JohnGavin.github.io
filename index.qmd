@@ -71,3 +71,11 @@ title-block-style: none
 [GitHub](https://github.com/JohnGavin/footbet) | [Documentation](https://johngavin.github.io/footbet/) | [Articles](https://johngavin.github.io/footbet/articles/index.html)
 
 **Start here:** [Data Sources & Coverage](https://johngavin.github.io/footbet/articles/data-sources.html) → [EDA](https://johngavin.github.io/footbet/articles/eda.html) → [Models & Betting Strategy](https://johngavin.github.io/footbet/articles/models-betting.html)
+
+### [tess-transit-search](https://claude.ai/artifact/JuvD1D6XtviczaW8a5ScVQ) — Transit Search on TESS Light Curves (Research Prototype)
+
+- **Periodic-dip search** in public brightness measurements of stars from NASA's TESS space telescope (Transiting Exoplanet Survey Satellite), with statistical vetting against a noise-only control
+- **Drill-down dashboard** for browsing candidate signals star by star, with a glossary and FAQ that explain each technical term
+- **Reproducible R, targets and Nix pipeline** with numbered plans written before the code; no detection is claimed, and the signals found so far are candidates awaiting a confirming test
+
+[GitHub](https://github.com/JohnGavin/tess-transit-search) | [Dashboard](https://claude.ai/artifact/JuvD1D6XtviczaW8a5ScVQ)
