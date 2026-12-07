@@ -1,7 +1,25 @@
 ---
 title: "Sample projects"
 title-block-style: none
+listing:
+  - id: recent-til
+    contents: "til/*/20*.qmd"
+    sort: "date desc"
+    max-items: 3
+    type: default
+    fields: [date, title, categories]
+    categories: false
+    feed: false
 ---
+
+## Recently {#recently}
+
+Short lessons from my projects, newest first. [All TILs](til/index.qmd).
+
+::: {#recent-til}
+:::
+
+## Projects
 
 
 ### [micromort](https://johngavin.github.io/micromort/) — Curated Micromort and Microlife Risk Datasets

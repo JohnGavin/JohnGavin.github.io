@@ -63,3 +63,12 @@ test_that("fixture render: per-project page lists only its posts, feed has all",
   feed <- paste(readLines(file.path(tmp, "docs", "til", "index.xml")), collapse = "\n")
   expect_equal(lengths(regmatches(feed, gregexpr("<item>", feed))), 2L)
 })
+
+test_that("the home page has a Recently listing placed above the project cards", {
+  html <- paste(readLines(file.path(docs, "index.html"), warn = FALSE), collapse = "\n")
+  expect_true(grepl("id=\"listing-recent-til\"", html, fixed = TRUE))
+  pos_recent <- regexpr("id=\"listing-recent-til\"", html, fixed = TRUE)[1]
+  pos_first_card <- regexpr("### |<h3", html)[1]
+  pos_card <- regexpr("<h3", html, fixed = TRUE)[1]
+  expect_true(pos_recent > 0 && pos_card > pos_recent)
+})
