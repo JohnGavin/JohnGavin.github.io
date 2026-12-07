@@ -1,0 +1,12 @@
+---
+title: "TIL: measure what a cache restores, not only that it exists"
+date: 2026-11-08
+categories: [micromort]
+source: https://github.com/JohnGavin/micromort/pull/220
+draft: true
+---
+
+The Nix cache step spent 3.7 to 10 minutes uploading after each CI run, and one run restored 0 paths.
+It was replaced with a cache keyed on the hash of `default.nix`, saved only on main.
+
+Source: [micromort#220](https://github.com/JohnGavin/micromort/pull/220).

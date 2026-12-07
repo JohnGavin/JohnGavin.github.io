@@ -1,0 +1,11 @@
+---
+title: "TIL"
+description: "Short lessons from my projects, one per post. Subscribe with the [feed](index.xml)."
+title-block-style: none
+listing:
+  contents: "*/20*.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  feed: true
+---

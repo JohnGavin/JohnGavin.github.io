@@ -1,0 +1,13 @@
+---
+title: "TIL: count the worst case before picking a cap"
+date: 2026-12-06
+categories: [historical]
+source: https://github.com/JohnGavin/historical/pull/1139
+draft: true
+---
+
+A Cloudflare Worker (a small program that runs on Cloudflare's servers) on the free plan gets 50 subrequests per run.
+Sixteen markets at 3 snapshots each plus 4 overhead calls is 52; fifteen is 49.
+The cap is now 15, and a test reads the limit from the Worker source, so the sum cannot drift.
+
+Source: [historical#1139](https://github.com/JohnGavin/historical/pull/1139).

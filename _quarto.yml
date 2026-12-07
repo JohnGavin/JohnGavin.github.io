@@ -3,15 +3,20 @@ project:
   output-dir: docs
   render:
     - "*.qmd"
+    - "til/**/*.qmd"
   post-render:
     - /Users/johngavin/docs_gh/llm/.claude/scripts/quarto_post_render_contrast.sh
 
 website:
   site-url: https://johngavin.github.io
+  draft-mode: gone
   title: "John Gavin"
   description: "R developer and data scientist"
   navbar:
     background: dark
+    left:
+      - text: "TIL"
+        href: til/index.qmd
     right:
       - icon: github
         href: https://github.com/JohnGavin

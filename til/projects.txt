@@ -1,0 +1,11 @@
+# owner/repo | reason
+# Allow-list for TIL drafting. Public repos only: every entry is re-checked
+# against the anonymous GitHub API before use, and a non-public repo is refused.
+JohnGavin/historical | quant and market research, active
+JohnGavin/tess-transit-search | exoplanet transit search, active
+JohnGavin/micromort | risk datasets and dashboards
+JohnGavin/irishbuoys | marine data pipeline
+JohnGavin/randomwalk | simulation package
+JohnGavin/urban_planning | study dashboard
+JohnGavin/footbet | football analytics
+JohnGavin/millsratio | tail-thickness analysis
