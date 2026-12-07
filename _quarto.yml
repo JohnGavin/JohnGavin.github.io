@@ -3,8 +3,11 @@ project:
   output-dir: docs
   render:
     - "*.qmd"
+  post-render:
+    - /Users/johngavin/docs_gh/llm/.claude/scripts/quarto_post_render_contrast.sh
 
 website:
+  site-url: https://johngavin.github.io
   title: "John Gavin"
   description: "R developer and data scientist"
   navbar:
