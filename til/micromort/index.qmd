@@ -1,0 +1,8 @@
+---
+title: "TIL: micromort"
+title-block-style: none
+listing:
+  contents: "20*.qmd"
+  sort: "date desc"
+  type: default
+---

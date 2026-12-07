@@ -1,0 +1,121 @@
+name: TIL weekly
+
+# Drafts TIL stubs from the last 7 days of public activity, re-renders the site,
+# runs the gate, then pushes branch til/weekly and opens ONE pull request.
+# The job never pushes to master: publishing is the owner's merge.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: til-weekly
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # actions/checkout v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: master
+          fetch-depth: 0
+
+      # Branch lifecycle: with no open TIL pull request, til/weekly is recreated
+      # from master; while one is open, work is append-only on top of it.
+      - name: Prepare branch til/weekly
+        run: |
+          git config user.name "til-bot"
+          git config user.email "til-bot@users.noreply.github.com"
+          open=$(gh pr list --head til/weekly --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            if git ls-remote --exit-code --heads origin til/weekly >/dev/null; then
+              git push origin --delete til/weekly
+            fi
+            git checkout -b til/weekly
+          else
+            git fetch origin til/weekly
+            git checkout -B til/weekly origin/til/weekly
+          fi
+
+      # r-lib/actions v2
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: "4.5"
+          use-public-rspm: true
+
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("jsonlite", "yaml", "cli", "withr", "testthat"))'
+
+      # quarto-actions v2; the Quarto version equals the one used locally
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b
+        with:
+          version: 1.8.26
+
+      - name: Stub the local-only contrast hook
+        run: sh scripts/ci_stub_contrast.sh
+
+      - name: Draft stubs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: Rscript scripts/til_draft.R --days 7
+
+      # Card dates are fetched here and committed; the render only reads the csv.
+      - name: Refresh card dates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: Rscript scripts/card_dates.R
+
+      - name: Render the site
+        run: quarto render
+
+      - name: Gate
+        run: Rscript scripts/til_gate.R
+
+      - name: Commit and push if anything changed
+        id: commit
+        run: |
+          git add -A til docs data _cards.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "til: weekly stubs and re-render"
+            git push origin til/weekly
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open the pull request (once)
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          open=$(gh pr list --head til/weekly --state open --json number --jq 'length')
+          if [ "$open" != "0" ]; then
+            echo "A TIL pull request is already open; the push updated it."
+            exit 0
+          fi
+          cat > body.md <<'EOF'
+          - **What:** weekly TIL stubs drafted from public activity, plus a re-render of docs/.
+          - **You do:** edit or delete the stubs, set `draft: false` on the ones to publish, then say "merge". The merge is the publish.
+          - **Checks:** the gate already passed in the job that pushed this branch. Runs started by the bot's own push do not trigger workflows: push one edit or approve the run to get the render-and-gate check on this pull request.
+          - **Privacy:** stub text is taken only from titles and bodies of public pull requests, issues and CHANGELOG additions of repos on til/projects.txt; each repo is re-checked as public before use.
+
+          <details>
+          <summary>Detail (script: til-weekly.yml)</summary>
+
+          Stubs are append-only on this branch; a stub you edit is never overwritten. Unpublished drafts render as empty pages (draft-mode: gone).
+
+          </details>
+          EOF
+          if ! gh pr create --base master --head til/weekly \
+               --title "TIL: weekly stubs" --body-file body.md; then
+            echo "::warning::Could not open the pull request (enable 'Allow GitHub Actions to create and approve pull requests' in repo settings). Branch til/weekly was pushed."
+            echo "Branch til/weekly pushed; open a PR from it manually." >> "$GITHUB_STEP_SUMMARY"
+          fi

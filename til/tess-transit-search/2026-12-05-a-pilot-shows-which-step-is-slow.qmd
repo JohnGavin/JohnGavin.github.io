@@ -1,0 +1,13 @@
+---
+title: "TIL: a pilot shows which step is slow, not just whether it runs"
+date: 2026-12-05
+categories: [tess-transit-search]
+source: https://github.com/JohnGavin/tess-transit-search/pull/55
+draft: true
+---
+
+A four-shard pilot on GitHub Actions passed every check.
+The search step ran about 6.4x slower than on the laptop, while fetching ran at the laptop rate.
+Compute, not network, sets the cost of a full sector: a projected 230 hours at 4 jobs.
+
+Source: [tess-transit-search#55](https://github.com/JohnGavin/tess-transit-search/pull/55).

@@ -1,0 +1,70 @@
+name: TIL render and gate
+
+# Runs on pull requests from til/* branches: re-renders docs/, runs the tests and
+# the gate, and commits docs/ back to the PR branch only when it changed.
+# A failing gate stops before any commit. Add job "til-gate" as a required
+# status check on master (owner step).
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: til-render-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  til-gate:
+    # `branches:` above matches the BASE branch, so filter on the head here.
+    # Fork pull requests are excluded: they get no write token and no code run.
+    if: startsWith(github.head_ref, 'til/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.head_ref }}
+
+      # r-lib/actions v2
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: "4.5"
+          use-public-rspm: true
+
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("jsonlite", "yaml", "cli", "withr", "testthat"))'
+
+      # quarto-actions v2; the Quarto version equals the one used locally
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b
+        with:
+          version: 1.8.26
+
+      - name: Stub the local-only contrast hook
+        run: sh scripts/ci_stub_contrast.sh
+
+      - name: Render the site
+        run: quarto render
+
+      - name: Tests
+        run: Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+
+      - name: Gate
+        run: Rscript scripts/til_gate.R
+
+      # No diff, no commit: this is what keeps the job from looping on its own push.
+      - name: Commit docs/ back to the PR branch if it changed
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "til-bot"
+          git config user.email "til-bot@users.noreply.github.com"
+          git add -A docs _cards.md
+          if git diff --cached --quiet -- docs _cards.md; then
+            echo "docs/ is up to date; nothing to commit."
+          else
+            git commit -m "til: re-render docs"
+            git push origin "HEAD:${HEAD_REF}"
+          fi
