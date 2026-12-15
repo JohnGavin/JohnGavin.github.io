@@ -18,5 +18,5 @@ website:
 format:
   html:
     theme: cosmo
-    fontsize: 1.25rem
+    fontsize: 14pt
     toc: false
