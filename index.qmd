@@ -28,6 +28,14 @@ title-block-style: none
 
 [GitHub](https://github.com/JohnGavin/tess-transit-search) | [Dashboard](https://claude.ai/artifact/JuvD1D6XtviczaW8a5ScVQ)
 
+### [Tennis Trends](https://claude.ai/artifact/7ZKffSVy5aAkiGV9LaxhsC) — Quantitative Tennis Metrics on My Own Game (Case Study)
+
+- **Per-stroke and per-rally statistics** from computer-vision tracking of my own practice sessions: rally length, stroke speed, accuracy and net clearance, followed from session to session with medians and spread instead of single best values
+- **Body metrics from video** using pose estimation (a stick figure fitted to each video frame): lean and shoulder turn compared between typical, lower-quarter and upper-quarter strokes, with short clips and what the data does and does not yet support
+- **Reproducible R, targets, DuckDB and Nix pipeline** in which tested parsers ingest the tracking exports, every number on the page is computed at build time, and layout and privacy checks run before each publish
+
+[Dashboard](https://claude.ai/artifact/7ZKffSVy5aAkiGV9LaxhsC)
+
 ### [historical](https://johngavin.github.io/historical/) — Historical Finance Database
 
 - **Multi-asset coverage** spanning equities (FAANG, S&P 500), crypto (major coins, stablecoins), macro (rates, yield curve, credit spreads, VIX), and Fama-French factors
