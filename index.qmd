@@ -78,6 +78,14 @@ title-block-style: none
 
 [GitHub](https://github.com/JohnGavin/millsratio) | [Documentation](https://johngavin.github.io/millsratio/) | [r-universe](https://johngavin.r-universe.dev/millsratio)
 
+### [puzzles](https://johngavin.github.io/puzzles/) — Grid Logic Games for Phones
+
+- **Pearls, Bridges, Shapes, Fences and Lamps**: classic pencil-and-paper logic puzzles, playable by touch on a phone, with undo, redo, a rule check and a short help page for each game
+- **Every board generated and proven by our own code**: a seeded generator keeps a board only when the solver finds exactly one solution, and each board is graded from easy to expert by the reasoning it needs
+- **Installable offline web app**: add it to an Android home screen from Chrome and play in airplane mode; tested in headless Chrome on every deploy, with no account and no ads
+
+[GitHub](https://github.com/JohnGavin/puzzles) | [Play](https://johngavin.github.io/puzzles/)
+
 ### [footbet](https://johngavin.github.io/footbet/) — European Football Betting Analytics
 
 - **Sharp odds data** from football-data.co.uk and Pinnacle, covering major European leagues with decades of match history
